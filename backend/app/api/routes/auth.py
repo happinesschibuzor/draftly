@@ -47,14 +47,17 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
     )
 
     print(
-        "LOGIN_DIAGNOSTIC:",
-        {
-            "email": email,
-            "user_found": bool(user),
-            "password_matches": password_matches,
-            "is_active": user.is_active if user else None,
-        },
-    )
+    "LOGIN_DIAGNOSTIC:",
+    {
+        "email": email,
+        "user_found": bool(user),
+        "password_matches": password_matches,
+        "is_active": user.is_active if user else None,
+        "database_driver": db.get_bind().dialect.name,
+        "database_host": db.get_bind().url.host,
+        "database_name": db.get_bind().url.database,
+    },
+)
 
     if not user or not password_matches:
         raise HTTPException(
