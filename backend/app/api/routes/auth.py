@@ -42,7 +42,21 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
     email = payload.email.lower().strip()
     user = db.query(User).filter(User.email == email).first()
 
-    if not user or not verify_password(payload.password, user.hashed_password):
+    password_matches = bool(
+        user and verify_password(payload.password, user.hashed_password)
+    )
+
+    print(
+        "LOGIN_DIAGNOSTIC:",
+        {
+            "email": email,
+            "user_found": bool(user),
+            "password_matches": password_matches,
+            "is_active": user.is_active if user else None,
+        },
+    )
+
+    if not user or not password_matches:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password",
