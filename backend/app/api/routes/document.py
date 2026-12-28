@@ -1,3 +1,4 @@
+
 """Document CRUD, sharing and import endpoints."""
 
 from pathlib import Path
@@ -73,19 +74,24 @@ def list_documents(
     user: User = Depends(get_current_user),
 ):
     """List documents owned by or shared with the current user."""
+
+    shared_with_user = (
+        db.query(DocumentShare.id)
+        .filter(
+            DocumentShare.document_id == Document.id,
+            DocumentShare.user_id == user.id,
+        )
+        .exists()
+    )
+
     documents = (
         db.query(Document)
-        .outerjoin(
-            DocumentShare,
-            DocumentShare.document_id == Document.id,
-        )
         .filter(
             or_(
                 Document.owner_id == user.id,
-                DocumentShare.user_id == user.id,
+                shared_with_user,
             )
         )
-        .distinct()
         .order_by(Document.updated_at.desc())
         .all()
     )
