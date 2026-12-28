@@ -1,0 +1,65 @@
+﻿DRAFTLY — 3 TO 5 MINUTE WALKTHROUGH SCRIPT
+
+INTRODUCTION
+Introduce Draftly as a lightweight collaborative document editor.
+Briefly identify the frontend and backend technologies.
+
+1. OWNER AUTHENTICATION
+Sign in using the owner demo account.
+Show the dashboard and explain the owned/shared document distinction.
+
+2. DOCUMENT CREATION AND EDITING
+Create a document.
+Change its title.
+Demonstrate rich-text formatting:
+- Bold
+- Italic
+- Underline
+- Heading
+- Lists
+
+Enter a short paragraph and wait for the save confirmation.
+
+3. PERSISTENCE
+Return to the dashboard.
+Reopen the document.
+Show that the title and content remain saved.
+
+4. FILE IMPORT
+Import a Markdown or text file.
+Open the imported document and show the imported content.
+
+5. EDITOR SHARING
+Open the sharing dialog.
+Share a document with editor@draftly.demo as an editor.
+Sign out and sign in as the editor.
+Open the shared document and make a small edit.
+Show that the edit is saved.
+Explain that the editor cannot delete the document or manage sharing.
+
+6. VIEWER SHARING
+Return to the owner account.
+Share another document with viewer@draftly.demo as a viewer.
+Sign in as the viewer.
+Open the shared document.
+Show that the document is readable but editing, sharing, and deletion controls are unavailable.
+
+7. TESTING AND ARCHITECTURE
+Briefly show the backend test result:
+30 passed, 91% application coverage.
+Show the frontend lint and production build results.
+Mention that the application uses server-side role checks.
+
+8. CLOSE
+Summarize the implemented functionality.
+Mention any limitations honestly:
+- No real-time simultaneous collaboration.
+- No document version history.
+
+RECORDING NOTES
+- Keep the video between 3 and 5 minutes.
+- Use a clean browser window.
+- Avoid showing personal files, private credentials, or unrelated browser tabs.
+- Do not expose production secrets.
+- Use the deployed URL once deployment is complete.
+- Replace any local URLs with the production URLs in the final recording.
